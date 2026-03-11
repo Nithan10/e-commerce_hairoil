@@ -20,7 +20,15 @@ const C = {
 /* ─────────────────────────────────────────────────────────────
    FLOATING DUST PARTICLE
 ───────────────────────────────────────────────────────────── */
-const Particle = ({ x, y, size, duration, delay }) => (
+interface ParticleProps {
+  x: number;
+  y: number;
+  size: number;
+  duration: number;
+  delay: number;
+}
+
+const Particle = ({ x, y, size, duration, delay }: ParticleProps) => (
   <motion.div
     className="absolute rounded-full pointer-events-none"
     style={{
@@ -52,7 +60,15 @@ const HerbStrip = () => (
 /* ─────────────────────────────────────────────────────────────
    ROTATING MANDALA
 ───────────────────────────────────────────────────────────── */
-const MandalaRing = ({ size, opacity, clockwise, petals = 12, stroke = "rgba(212,175,55,0.5)" }) => {
+interface MandalaRingProps {
+  size: number;
+  opacity: number;
+  clockwise: boolean;
+  petals?: number;
+  stroke?: string;
+}
+
+const MandalaRing = ({ size, opacity, clockwise, petals = 12, stroke = "rgba(212,175,55,0.5)" }: MandalaRingProps) => {
   const angles = Array.from({ length: petals }, (_, i) => (360 / petals) * i);
   return (
     <motion.svg width={size} height={size} viewBox="0 0 200 200"
@@ -76,7 +92,13 @@ const MandalaRing = ({ size, opacity, clockwise, petals = 12, stroke = "rgba(212
 /* ─────────────────────────────────────────────────────────────
    SACRED GEOMETRY
 ───────────────────────────────────────────────────────────── */
-const SacredStar = ({ size, opacity, speed = 50 }) => (
+interface SacredStarProps {
+  size: number;
+  opacity: number;
+  speed?: number;
+}
+
+const SacredStar = ({ size, opacity, speed = 50 }: SacredStarProps) => (
   <motion.svg width={size} height={size} viewBox="0 0 200 200"
     className="absolute top-1/2 left-1/2 pointer-events-none"
     style={{ marginLeft: -size/2, marginTop: -size/2, opacity }}
@@ -94,7 +116,11 @@ const SacredStar = ({ size, opacity, speed = 50 }) => (
 /* ─────────────────────────────────────────────────────────────
    ANIMATED LOTUS
 ───────────────────────────────────────────────────────────── */
-const Lotus = ({ style }) => (
+interface LotusProps {
+  style?: React.CSSProperties;
+}
+
+const Lotus = ({ style }: LotusProps) => (
   <motion.svg viewBox="0 0 120 120" className="absolute pointer-events-none" style={style}
     initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }}
     transition={{ duration: 1.4, ease: [0.34, 1.56, 0.64, 1] }}>
@@ -120,7 +146,13 @@ const Lotus = ({ style }) => (
 /* ─────────────────────────────────────────────────────────────
    CORNER BRACKET
 ───────────────────────────────────────────────────────────── */
-const Corner = ({ flip, flipY, style }) => (
+interface CornerProps {
+  flip?: boolean;
+  flipY?: boolean;
+  style?: React.CSSProperties;
+}
+
+const Corner = ({ flip, flipY, style }: CornerProps) => (
   <svg viewBox="0 0 70 70" className="absolute pointer-events-none"
     style={{ ...style, transform: `scaleX(${flip ? -1 : 1}) scaleY(${flipY ? -1 : 1})` }}>
     <path d="M6,6 L6,28 M6,6 L28,6" stroke="rgba(212,175,55,0.55)" strokeWidth="1.4"
@@ -136,7 +168,13 @@ const Corner = ({ flip, flipY, style }) => (
 /* ─────────────────────────────────────────────────────────────
    INGREDIENT BADGE
 ───────────────────────────────────────────────────────────── */
-const Badge = ({ emoji, name, delay }) => (
+interface BadgeProps {
+  emoji: string;
+  name: string;
+  delay: number;
+}
+
+const Badge = ({ emoji, name, delay }: BadgeProps) => (
   <motion.div
     initial={{ opacity: 0, x: 14, scale: 0.7 }}
     animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -159,7 +197,7 @@ const Badge = ({ emoji, name, delay }) => (
 /* ─────────────────────────────────────────────────────────────
    GOLD STAR DIVIDER
 ───────────────────────────────────────────────────────────── */
-const StarDivider = ({ className = "" }) => (
+const StarDivider = ({ className = "" }: { className?: string }) => (
   <div className={`flex items-center gap-3 ${className}`}>
     <div className="h-px flex-1" style={{ background: "linear-gradient(90deg, transparent, rgba(212,175,55,0.45))" }}/>
     <svg width="14" height="14" viewBox="0 0 14 14">
@@ -398,7 +436,7 @@ export default function Hero() {
 
             {/* Badges right */}
             <div className="absolute -right-1 sm:right-0 top-[15%] flex flex-col gap-2 z-20">
-              <Badge emoji="🌿" name="Brahmi"    delay={1.3}/>
+              <Badge emoji="🌿" name="Brahmi"   delay={1.3}/>
               <Badge emoji="🌾" name="Bhringraj" delay={1.6}/>
             </div>
             {/* Badges left */}

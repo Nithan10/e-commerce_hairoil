@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
 /* ─────────────────────────────────────────────────────────────
    COLOUR TOKENS (Matching your theme)
@@ -18,7 +18,7 @@ const C = {
 /* ─────────────────────────────────────────────────────────────
    GOLD STAR DIVIDER (Reused for consistency)
 ───────────────────────────────────────────────────────────── */
-const StarDivider = ({ className = "" }) => (
+const StarDivider = ({ className = "" }: { className?: string }) => (
   <div className={`flex items-center gap-3 ${className}`}>
     <div className="h-px flex-1" style={{ background: "linear-gradient(90deg, transparent, rgba(212,175,55,0.65))" }}/>
     <svg width="16" height="16" viewBox="0 0 14 14">
@@ -32,7 +32,12 @@ const StarDivider = ({ className = "" }) => (
 /* ─────────────────────────────────────────────────────────────
    SOCIAL ICONS (Simple SVGs)
 ───────────────────────────────────────────────────────────── */
-const SocialIcon = ({ children, href }) => (
+interface SocialIconProps {
+  children: React.ReactNode;
+  href: string;
+}
+
+const SocialIcon = ({ children, href }: SocialIconProps) => (
   <motion.a 
     href={href}
     whileHover={{ scale: 1.1, y: -2, borderColor: C.gold, color: C.gold }}
@@ -70,7 +75,9 @@ const PinterestIcon = () => (
    MAIN FOOTER COMPONENT
 ───────────────────────────────────────────────────────────── */
 export default function Footer() {
-  const containerVariants = {
+  
+  // Explicitly typing as 'Variants'
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -78,7 +85,8 @@ export default function Footer() {
     }
   };
 
-  const itemVariants = {
+  // Explicitly typing as 'Variants'
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
   };

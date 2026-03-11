@@ -31,7 +31,8 @@ const FAQS = [
 /* ─────────────────────────────────────────────────────────────
    GOLD STAR DIVIDER (Reused from Hero for consistency)
 ───────────────────────────────────────────────────────────── */
-const StarDivider = ({ className = "" }) => (
+// Added type for className
+const StarDivider = ({ className = "" }: { className?: string }) => (
   <div className={`flex items-center gap-3 ${className}`}>
     <div className="h-px flex-1" style={{ background: "linear-gradient(90deg, transparent, rgba(212,175,55,0.45))" }}/>
     <svg width="14" height="14" viewBox="0 0 14 14">
@@ -45,7 +46,18 @@ const StarDivider = ({ className = "" }) => (
 /* ─────────────────────────────────────────────────────────────
    INDIVIDUAL ACCORDION ITEM
 ───────────────────────────────────────────────────────────── */
-const FAQItem = ({ faq, index, isOpen, toggleOpen }) => {
+// Defined the exact shape of the props expected by FAQItem
+interface FAQItemProps {
+  faq: {
+    question: string;
+    answer: string;
+  };
+  index: number;
+  isOpen: boolean;
+  toggleOpen: () => void;
+}
+
+const FAQItem = ({ faq, index, isOpen, toggleOpen }: FAQItemProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -114,7 +126,7 @@ const FAQItem = ({ faq, index, isOpen, toggleOpen }) => {
 ───────────────────────────────────────────────────────────── */
 export default function FAQ() {
   // Track which accordion item is currently open. null means all closed.
-  const [openIndex, setOpenIndex] = useState(0); 
+  const [openIndex, setOpenIndex] = useState<number | null>(0); 
 
   return (
     <section className="relative w-full py-24 overflow-hidden" style={{ background: "#000000" }}>

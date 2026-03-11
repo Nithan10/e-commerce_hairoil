@@ -5,7 +5,23 @@ import { motion, AnimatePresence } from 'framer-motion';
 /* ─────────────────────────────────────────────────────────────
    HAIR OIL PRODUCTS DATA
 ───────────────────────────────────────────────────────────── */
-const PRODUCTS = [
+// Defining the Product type based on your data structure
+export interface Product {
+  id: number;
+  name: string;
+  tagline: string;
+  price: string;
+  originalPrice: string;
+  ml: string;
+  ingredients: string;
+  benefit: string;
+  badge: string | null;
+  rating: number;
+  reviews: number;
+  image: string;
+}
+
+const PRODUCTS: Product[] = [
   {
     id: 1,
     name: "Bhringraj Growth Oil",
@@ -95,7 +111,11 @@ const PRODUCTS = [
 /* ─────────────────────────────────────────────────────────────
    STAR RATING
 ───────────────────────────────────────────────────────────── */
-const Stars = ({ rating }) => (
+interface StarsProps {
+  rating: number;
+}
+
+const Stars = ({ rating }: StarsProps) => (
   <div className="flex gap-0.5">
     {[1,2,3,4,5].map(i => (
       <svg key={i} width="10" height="10" viewBox="0 0 10 10">
@@ -111,7 +131,7 @@ const Stars = ({ rating }) => (
 /* ─────────────────────────────────────────────────────────────
    BADGE COLORS
 ───────────────────────────────────────────────────────────── */
-const BADGE_STYLES = {
+const BADGE_STYLES: Record<string, { bg: string; color: string; border: string }> = {
   Bestseller: { bg: "rgba(212,175,55,0.15)", color: "#d4af37", border: "rgba(212,175,55,0.4)" },
   New:        { bg: "rgba(80,200,120,0.12)", color: "#5ac87a", border: "rgba(80,200,120,0.35)" },
   Limited:    { bg: "rgba(220,80,80,0.12)",  color: "#e06060", border: "rgba(220,80,80,0.35)" },
@@ -121,7 +141,11 @@ const BADGE_STYLES = {
 /* ─────────────────────────────────────────────────────────────
    DIVIDER
 ───────────────────────────────────────────────────────────── */
-const GoldDivider = ({ className = "" }) => (
+interface GoldDividerProps {
+  className?: string;
+}
+
+const GoldDivider = ({ className = "" }: GoldDividerProps) => (
   <div className={`flex items-center gap-3 ${className}`}>
     <div className="h-px flex-1" style={{ background: "linear-gradient(90deg, transparent, rgba(212,175,55,0.5))" }}/>
     <svg width="12" height="12" viewBox="0 0 12 12">
@@ -134,7 +158,12 @@ const GoldDivider = ({ className = "" }) => (
 /* ─────────────────────────────────────────────────────────────
    TOAST NOTIFICATION
 ───────────────────────────────────────────────────────────── */
-const Toast = ({ message, visible }) => (
+interface ToastProps {
+  message: string;
+  visible: boolean;
+}
+
+const Toast = ({ message, visible }: ToastProps) => (
   <AnimatePresence>
     {visible && (
       <motion.div
@@ -158,7 +187,12 @@ const Toast = ({ message, visible }) => (
 /* ─────────────────────────────────────────────────────────────
    PRODUCT CARD
 ───────────────────────────────────────────────────────────── */
-const ProductCard = ({ product, onAddToCart }) => {
+interface ProductCardProps {
+  product: Product;
+  onAddToCart: (name: string) => void;
+}
+
+const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
   const [adding, setAdding] = useState(false);
   const badge = product.badge ? BADGE_STYLES[product.badge] : null;
 
@@ -329,7 +363,7 @@ const ProductCard = ({ product, onAddToCart }) => {
 export default function Products() {
   const [toast, setToast] = useState({ visible: false, message: "" });
 
-  const handleAddToCart = (name) => {
+  const handleAddToCart = (name: string) => {
     setToast({ visible: true, message: `${name} added to cart` });
     setTimeout(() => setToast({ visible: false, message: "" }), 2500);
   };
